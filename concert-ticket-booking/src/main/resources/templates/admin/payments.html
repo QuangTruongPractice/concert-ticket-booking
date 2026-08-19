@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Giao Dịch Thanh Toán - Concert Ticket Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .navbar {
+            background: linear-gradient(135deg, #1e1e2f 0%, #2d2b42 100%);
+        }
+        .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        .table thead {
+            background-color: #f1f3f9;
+        }
+        .badge-initiated { background-color: #0dcaf0; color: #212529; }
+        .badge-success { background-color: #198754; }
+        .badge-failed { background-color: #dc3545; }
+    </style>
+</head>
+<body>
+
+<div th:replace="~{admin/fragments/header :: navbar('payments')}"></div>
+
+<div class="container mb-5">
+
+    <div class="card p-4">
+        <h5 class="card-title fw-bold mb-3 text-secondary">
+            <i class="fa-solid fa-credit-card me-2"></i>Danh Sách Giao Dịch Thanh Toán
+        </h5>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Booking ID</th>
+                        <th>MoMo Order ID</th>
+                        <th>MoMo Transaction ID</th>
+                        <th>Số Tiền</th>
+                        <th>Trạng Thái</th>
+                        <th>Thời Gian</th>
+                        <th>Chi Tiết</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="p : ${payments}">
+                        <td th:text="${p.id}" class="fw-bold">1</td>
+                        <td>
+                            <a th:href="@{/admin/bookings/{id}(id=${p.bookingId})}"
+                               class="fw-semibold text-decoration-none"
+                               th:text="'#' + ${p.bookingId}">#1</a>
+                        </td>
+                        <td>
+                            <code th:text="${p.momoOrderId}">MOMO_12345</code>
+                        </td>
+                        <td>
+                            <code th:if="${p.momoTransactionId != null}" th:text="${p.momoTransactionId}">TX_999</code>
+                            <span th:if="${p.momoTransactionId == null}" class="text-muted">—</span>
+                        </td>
+                        <td class="fw-semibold text-success"
+                            th:text="${#numbers.formatDecimal(p.amount, 0, 'COMMA', 0, 'POINT')} + ' đ'">1.500.000 đ</td>
+                        <td>
+                            <span th:if="${p.status.name() == 'INITIATED'}" class="badge badge-initiated">INITIATED</span>
+                            <span th:if="${p.status.name() == 'SUCCESS'}" class="badge badge-success">SUCCESS</span>
+                            <span th:if="${p.status.name() == 'FAILED'}" class="badge badge-failed">FAILED</span>
+                        </td>
+                        <td class="small" th:text="${#temporals.format(p.createdAt, 'dd/MM/yyyy HH:mm:ss')}">01/01/2026</td>
+                        <td>
+                            <a th:href="@{/admin/payments/{id}(id=${p.id})}"
+                               class="btn btn-sm btn-outline-primary">
+                                <i class="fa-solid fa-eye"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(payments)}">
+                        <td colspan="8" class="text-center text-muted py-4">Chưa có giao dịch thanh toán nào.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

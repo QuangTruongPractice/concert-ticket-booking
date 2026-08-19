@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: concert-ticket-booking
+  datasource:
+    url: jdbc:mysql://localhost:3306/concert_db
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 20MB
+
+momo:
+  endpoint: https://test-payment.momo.vn/v2/gateway/api/create
+  partnerCode: MOMO
+  accessKey: F8BBA842ECF85
+  secretKey: K951B6PE1waDMi640xX08PD3vg6EkVlz
+  redirectUrl: https://satyr-dashing-officially.ngrok-free.app/booking/admin/payments
+  ipnUrl: https://satyr-dashing-officially.ngrok-free.app/booking/payments/momo/callback
+
+server:
+  port: 8000
+  servlet:
+    context-path: /booking
+
+jwt:
+  signerKey: "1234567890123456789012345678901234567890123456789012345678901234"
+  valid-duration: 86400 # 24h in seconds

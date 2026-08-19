@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi Tiết Thanh Toán - Concert Ticket Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .navbar {
+            background: linear-gradient(135deg, #1e1e2f 0%, #2d2b42 100%);
+        }
+        .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        .badge-initiated { background-color: #0dcaf0; color: #212529; }
+        .badge-success { background-color: #198754; }
+        .badge-failed { background-color: #dc3545; }
+        .info-label { font-weight: 600; color: #6c757d; }
+        pre { background: #272822; color: #f8f8f2; padding: 12px; border-radius: 8px; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+
+<div th:replace="~{admin/fragments/header :: navbar('payments')}"></div>
+
+<div class="container mb-5">
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card p-4">
+                <h5 class="card-title fw-bold mb-4 text-primary">
+                    <i class="fa-solid fa-credit-card me-2"></i>Giao Dịch Thanh Toán #<span th:text="${payment.id}">1</span>
+                </h5>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <span class="info-label">Booking ID:</span>
+                        <a th:href="@{/admin/bookings/{id}(id=${payment.bookingId})}" class="fw-bold" th:text="'#' + ${payment.bookingId}">#1</a>
+                    </div>
+                    <div class="col-md-6">
+                        <span class="info-label">Trạng Thái:</span>
+                        <span th:if="${payment.status.name() == 'INITIATED'}" class="badge badge-initiated">INITIATED</span>
+                        <span th:if="${payment.status.name() == 'SUCCESS'}" class="badge badge-success">SUCCESS</span>
+                        <span th:if="${payment.status.name() == 'FAILED'}" class="badge badge-failed">FAILED</span>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <span class="info-label">MoMo Order ID:</span>
+                        <br><code th:text="${payment.momoOrderId}">MOMO_12345</code>
+                    </div>
+                    <div class="col-md-6">
+                        <span class="info-label">MoMo Transaction ID:</span>
+                        <br>
+                        <code th:if="${payment.momoTransactionId != null}" th:text="${payment.momoTransactionId}">TX_999</code>
+                        <span th:if="${payment.momoTransactionId == null}" class="text-muted">Chưa có (Pending)</span>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <span class="info-label">Số Tiền Thanh Toán:</span>
+                        <br><span class="fw-bold text-success fs-5" th:text="${#numbers.formatDecimal(payment.amount, 0, 'COMMA', 0, 'POINT')} + ' đ'">1.500.000 đ</span>
+                    </div>
+                    <div class="col-md-6">
+                        <span class="info-label">Thời Gian Tạo:</span>
+                        <br><span class="small" th:text="${#temporals.format(payment.createdAt, 'dd/MM/yyyy HH:mm:ss')}">01/01/2026</span>
+                    </div>
+                </div>
+
+                <div class="mb-4" th:if="${payment.rawResponse != null}">
+                    <span class="info-label mb-2 d-block">Raw Response (MoMo IPN Log):</span>
+                    <pre><code th:text="${payment.rawResponse}">{}</code></pre>
+                </div>
+
+                <div>
+                    <a th:href="@{/admin/payments}" class="btn btn-outline-secondary">
+                        <i class="fa-solid fa-arrow-left me-1"></i> Quay Lại
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
