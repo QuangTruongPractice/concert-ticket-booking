@@ -45,8 +45,8 @@ public class BookingService {
     VoucherRepository voucherRepository;
     VoucherUsageRepository voucherUsageRepository;
 
-    // Thời gian giữ chỗ / thanh toán mặc định: 5 phút
-    private static final int HOLD_MINUTES = 5;
+    // Thời hạn giữ chỗ / thanh toán mặc định: 100 phút (đồng bộ với MoMo Sandbox)
+    private static final int HOLD_MINUTES = 100;
 
     /**
      * Tạo booking mới (Customer flow).

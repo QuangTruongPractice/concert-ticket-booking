@@ -77,7 +77,7 @@ public class PaymentService {
         String extraData = "";
         String requestType = "captureWallet";
 
-        // Tạo chuỗi raw signature theo đúng thứ tự MoMo API v2
+        // Tạo chuỗi raw signature theo đúng thứ tự MoMo API v2 chuẩn
         String rawSignature = "accessKey=" + accessKey +
                 "&amount=" + amount +
                 "&extraData=" + extraData +
@@ -156,7 +156,8 @@ public class PaymentService {
      */
     @Transactional
     public PaymentResponse handleMomoCallback(MomoCallbackRequest request) {
-        Payment payment = paymentRepository.findByMomoOrderId(request.getMomoOrderId())
+        String orderId = request.getEffectiveOrderId();
+        Payment payment = paymentRepository.findByMomoOrderId(orderId)
                 .orElseThrow(() -> new AppException(ErrorCode.PAYMENT_NOT_EXISTED));
 
         // Idempotency IPN check: Nếu đã ở trạng thái cuối (SUCCESS / FAILED), trả về ngay
@@ -168,7 +169,7 @@ public class PaymentService {
 
         if (request.getResultCode() == 0) {
             // Thanh toán THÀNH CÔNG (SUCCESS)
-            payment.setMomoTransactionId(request.getMomoTransactionId());
+            payment.setMomoTransactionId(request.getEffectiveTransactionId());
             payment.setStatus(PaymentStatus.SUCCESS);
 
             // Chuyển Booking sang CONFIRMED
@@ -218,7 +219,7 @@ public class PaymentService {
             Booking booking = payment.getBooking();
             if (booking.getExpiresAt() != null && booking.getExpiresAt().isBefore(now)) {
                 payment.setStatus(PaymentStatus.FAILED);
-                payment.setRawResponse("Expired by Scheduled Job: Exceeded 5 minutes payment time limit.");
+                payment.setRawResponse("Expired by Scheduled Job: Exceeded 100 minutes payment time limit.");
                 paymentRepository.save(payment);
                 expiredCount++;
             }

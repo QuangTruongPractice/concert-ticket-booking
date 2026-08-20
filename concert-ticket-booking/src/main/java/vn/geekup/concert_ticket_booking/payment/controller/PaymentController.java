@@ -1,5 +1,7 @@
 package vn.geekup.concert_ticket_booking.payment.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -14,6 +16,7 @@ import vn.geekup.concert_ticket_booking.payment.service.PaymentService;
 
 import java.util.List;
 
+@Tag(name = "Payment Controller", description = "Các API khởi tạo và xử lý Thanh toán MoMo Sandbox")
 @RestController
 @RequestMapping("/payments")
 @RequiredArgsConstructor
@@ -23,12 +26,14 @@ public class PaymentController {
     PaymentService paymentService;
 
     // Customer API: Khởi tạo thanh toán MoMo cho 1 booking
+    @Operation(summary = "Khởi tạo thanh toán MoMo Sandbox", description = "Tạo đơn thanh toán MoMo, sinh chữ ký HMAC SHA256 và lấy payUrl / qrCodeUrl để quét mã.")
     @PostMapping("/initiate")
     public ApiResponse<PaymentResponse> createPayment(@RequestBody @Valid CreatePaymentRequest request) {
         return ApiResponse.success(paymentService.createPayment(request));
     }
 
     // Public Webhook / Callback API: MoMo gọi về (IPN)
+    @Operation(summary = "IPN Webhook Callback từ MoMo", description = "Endpoint công khai để MoMo Server callback về sau khi người dùng quét mã thanh toán.")
     @PostMapping("/momo/callback")
     public ApiResponse<PaymentResponse> handleMomoCallback(@RequestBody @Valid MomoCallbackRequest request) {
         return ApiResponse.success(paymentService.handleMomoCallback(request));

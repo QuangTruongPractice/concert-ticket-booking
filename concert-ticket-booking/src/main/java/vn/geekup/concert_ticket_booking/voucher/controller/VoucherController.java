@@ -1,5 +1,7 @@
 package vn.geekup.concert_ticket_booking.voucher.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -14,6 +16,7 @@ import vn.geekup.concert_ticket_booking.voucher.service.VoucherService;
 
 import java.util.List;
 
+@Tag(name = "Voucher Controller", description = "Các API quản lý và kiểm tra Mã giảm giá (Voucher)")
 @RestController
 @RequestMapping("/vouchers")
 @RequiredArgsConstructor
@@ -23,6 +26,7 @@ public class VoucherController {
     VoucherService voucherService;
 
     // Public API: Lấy thông tin voucher qua mã code (user nhập để kiểm tra)
+    @Operation(summary = "Kiểm tra mã Voucher (Public)", description = "Truy vấn thông tin mã giảm giá, số tiền giảm, điều kiện đơn tối thiểu và hạn sử dụng.")
     @GetMapping("/code/{code}")
     public ApiResponse<VoucherResponse> getVoucherByCode(@PathVariable String code) {
         return ApiResponse.success(voucherService.getVoucherByCode(code));

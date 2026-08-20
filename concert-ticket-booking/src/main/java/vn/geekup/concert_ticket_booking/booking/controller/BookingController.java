@@ -1,5 +1,7 @@
 package vn.geekup.concert_ticket_booking.booking.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -19,6 +21,7 @@ import vn.geekup.concert_ticket_booking.user.repository.UserRepository;
 
 import java.util.List;
 
+@Tag(name = "Booking Controller", description = "Các API quản lý Đặt vé Concert cho Khách hàng")
 @RestController
 @RequestMapping("/bookings")
 @RequiredArgsConstructor
@@ -29,6 +32,7 @@ public class BookingController {
     UserRepository userRepository;
 
     // Customer API: Tạo booking mới
+    @Operation(summary = "Tạo đơn đặt vé mới (Customer)", description = "Đặt vé concert với cơ chế chống oversell nguyên tử và áp dụng Voucher giảm giá nếu có.")
     @PostMapping
     public ApiResponse<BookingResponse> createBooking(@RequestBody @Valid BookingCreateRequest request) {
         Long userId = getCurrentUserId();
@@ -36,6 +40,7 @@ public class BookingController {
     }
 
     // Customer API: Xem booking của mình
+    @Operation(summary = "Lấy danh sách đơn đặt vé của tôi", description = "Trả về danh sách các booking thuộc về user đang đăng nhập.")
     @GetMapping("/my")
     public ApiResponse<List<BookingResponse>> getMyBookings() {
         Long userId = getCurrentUserId();

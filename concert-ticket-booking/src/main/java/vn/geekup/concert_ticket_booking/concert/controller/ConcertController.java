@@ -1,5 +1,7 @@
 package vn.geekup.concert_ticket_booking.concert.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -14,6 +16,7 @@ import vn.geekup.concert_ticket_booking.concert.service.ConcertService;
 
 import java.util.List;
 
+@Tag(name = "Concert Controller", description = "Các API quản lý Concert & Sự kiện âm nhạc")
 @RestController
 @RequestMapping("/concerts")
 @RequiredArgsConstructor
@@ -23,6 +26,7 @@ public class ConcertController {
     ConcertService concertService;
 
     // Public / Customer API: Chỉ xem các concert đã PUBLISHED
+    @Operation(summary = "Lấy danh sách Concert đã phát hành (Public)", description = "Trả về danh sách tất cả các concert có trạng thái PUBLISHED cho khách hàng xem.")
     @GetMapping
     public ApiResponse<List<ConcertResponse>> getPublishedConcerts() {
         return ApiResponse.success(concertService.getPublishedConcerts());

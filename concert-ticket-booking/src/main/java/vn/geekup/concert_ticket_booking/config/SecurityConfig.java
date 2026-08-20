@@ -28,7 +28,10 @@ public class SecurityConfig {
             "/auth/token",
             "/auth/login",
             "/auth/introspect",
-            "/admin/login"
+            "/admin/login",
+            "/v3/api-docs/**",
+            "/swagger-ui/**",
+            "/swagger-ui.html"
     };
 
     @Value("${jwt.signerKey}")

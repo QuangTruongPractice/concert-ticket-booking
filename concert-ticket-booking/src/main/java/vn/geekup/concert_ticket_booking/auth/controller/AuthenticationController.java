@@ -1,5 +1,7 @@
 package vn.geekup.concert_ticket_booking.auth.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import com.nimbusds.jose.JOSEException;
 import jakarta.validation.Valid;
 import lombok.AccessLevel;
@@ -15,6 +17,7 @@ import vn.geekup.concert_ticket_booking.common.dto.response.ApiResponse;
 
 import java.text.ParseException;
 
+@Tag(name = "Authentication Controller", description = "Các API xác thực tài khoản, Đăng nhập và Kiểm tra JWT Token")
 @RestController
 @RequestMapping("/auth")
 @RequiredArgsConstructor

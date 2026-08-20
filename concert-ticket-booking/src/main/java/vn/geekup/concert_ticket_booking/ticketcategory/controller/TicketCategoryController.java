@@ -1,5 +1,7 @@
 package vn.geekup.concert_ticket_booking.ticketcategory.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -13,6 +15,7 @@ import vn.geekup.concert_ticket_booking.ticketcategory.service.TicketCategorySer
 
 import java.util.List;
 
+@Tag(name = "Ticket Category Controller", description = "Các API quản lý Hạng vé của Concert (VIP, Standard, SVIP...)")
 @RestController
 @RequestMapping("/ticket-categories")
 @RequiredArgsConstructor
@@ -22,6 +25,7 @@ public class TicketCategoryController {
     TicketCategoryService ticketCategoryService;
 
     // Public API: Lấy các loại vé theo concertId
+    @Operation(summary = "Lấy các loại vé của một Concert", description = "Trả về thông tin tên hạng vé, giá vé và số lượng vé còn khả dụng.")
     @GetMapping("/concert/{concertId}")
     public ApiResponse<List<TicketCategoryResponse>> getCategoriesByConcertId(@PathVariable Long concertId) {
         return ApiResponse.success(ticketCategoryService.getCategoriesByConcertId(concertId));

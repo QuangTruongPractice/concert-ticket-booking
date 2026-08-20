@@ -16,13 +16,13 @@ public class CustomAuthenticationEntryPoint implements AuthenticationEntryPoint 
             throws IOException {
         String uri = request.getRequestURI();
 
-        // Redirect HTML requests to admin login page
+        // Chuyển hướng các request HTML truy cập /admin về trang đăng nhập admin
         if (uri.startsWith(request.getContextPath() + "/admin")) {
             response.sendRedirect(request.getContextPath() + "/admin/login");
             return;
         }
 
-        // Return JSON error response for API requests
+        // Trả về phản hồi lỗi định dạng JSON cho các request REST API
         ErrorCode errorCode = ErrorCode.UNAUTHENTICATED;
         response.setStatus(errorCode.getStatusCode().value());
         response.setContentType(MediaType.APPLICATION_JSON_VALUE);
